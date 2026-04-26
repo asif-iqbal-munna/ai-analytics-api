@@ -2,7 +2,9 @@ import { performance } from "node:perf_hooks";
 import { logger } from "../utils/logger";
 import { metrics } from "./metrics";
 
-export async function withQueryTimer<T>(operation: () => Promise<T>): Promise<T> {
+export async function withQueryTimer<T>(
+  operation: () => Promise<T>,
+): Promise<T> {
   const startedAt = performance.now();
   const result = await operation();
   const duration = Math.round(performance.now() - startedAt);

@@ -22,8 +22,10 @@ class MetricsCollector {
     return {
       totalRequests: this.totalRequests,
       avgResponseTimeMs:
-        this.totalRequests === 0 ? 0 : Number((this.totalResponseTimeMs / this.totalRequests).toFixed(2)),
-      slowQueries: this.slowQueries
+        this.totalRequests === 0
+          ? 0
+          : Number((this.totalResponseTimeMs / this.totalRequests).toFixed(2)),
+      slowQueries: this.slowQueries,
     };
   }
 }
